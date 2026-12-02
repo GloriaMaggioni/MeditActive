@@ -36,7 +36,8 @@ const errorHandler  = (err,req,res,next) =>{
         default :
         statusCode = 500;
         error = 'Interval Server Error'
-        message = 'An unexpected problem has occurred'
+        message = 'An unexpected problem has occurred';
+        console.log('Unexpected error:', error)
     };
 
     res.status(statusCode).json({

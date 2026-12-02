@@ -23,7 +23,7 @@ app.use('/intervals/:id/goals', intervalGoalsRouter);
 
 app.use((req,res) =>{
     res.status(404).json({
-        err: 'Route not found'
+        error: 'Route not found'
     })
 })
 

@@ -9,8 +9,8 @@ const getAllGoals = async (req,res, next) =>{    // GET
     try{
         const [rows] = await pool.execute('SELECT * FROM goals')
         res.status(200).json(rows);
-    }catch(err){
-       next(err)
+    }catch(error){
+       next(error)
     }
 } ;
 
@@ -29,15 +29,15 @@ const getGoalsById = async (req, res, next) =>{          // GET ID
 
         if(rows.length === 0){
             res.status(404).json({
-                err: 'Goals not found'
+                error: 'Goals not found'
             });
             return;
         }
 
         res.status(200).json(rows[0]);
 
-    }catch(err){
-        next(err)
+    }catch(error){
+        next(error)
     }
 
  }

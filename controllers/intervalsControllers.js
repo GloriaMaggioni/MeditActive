@@ -76,8 +76,8 @@ const checkDate = (data_inizio, data_fine) =>{
          })
          res.status(200).json(result);
 
-    }catch(err){
-       next(err)
+    }catch(error){
+       next(error)
     }
  } ; 
 
@@ -96,14 +96,14 @@ const checkDate = (data_inizio, data_fine) =>{
 
         if(rows.length === 0){
             res.status(404).json({
-                err: 'Interval not found'
+                error: 'Interval not found'
             })
             return;
         }
 
         res.status(200).json(rows[0]);
-    }catch(err){
-       next(err);
+    }catch(error){
+       next(error);
     }
  };   
 
@@ -116,11 +116,11 @@ const checkDate = (data_inizio, data_fine) =>{
 
         if( !user_id){
             res.status(400).json({
-                err: "Missing  user_id"
+                error: "Missing  user_id"
             })
         }else if(validateDate){
             res.status(400).json({
-                err : validateDate
+                error : validateDate
             })
 
         }else{
@@ -133,8 +133,8 @@ const checkDate = (data_inizio, data_fine) =>{
             });
         };
 
-    }catch(err){
-       next(err);
+    }catch(error){
+       next(error);
     }
  };
 
@@ -148,14 +148,14 @@ const checkDate = (data_inizio, data_fine) =>{
 
         if(validaDate){
             res.status(400).json({
-                err : validaDate
+                error : validaDate
             })
         }else{
             const [result] = await pool.execute('UPDATE intervalli SET data_inizio =?, data_fine =? WHERE id= ?', [data_inizio,data_fine, id]);
 
           if(result.affectedRows === 0){
                  res.status(404).json({
-                     err: 'Data not found'
+                     error: 'Data not found'
                 })
             }else{
                 res.status(200).json({
@@ -164,8 +164,8 @@ const checkDate = (data_inizio, data_fine) =>{
             }
         };
        
-    }catch(err){
-        next(err)
+    }catch(error){
+        next(error)
     }
   } ;
 
@@ -177,7 +177,7 @@ const checkDate = (data_inizio, data_fine) =>{
         
         if(result.affectedRows === 0){
             res.status(404).json({
-                err : "Interval id not found"
+                error : "Interval id not found"
             })
           
         }else {  
@@ -188,11 +188,11 @@ const checkDate = (data_inizio, data_fine) =>{
     } catch(err){
         if (err.code === 'ER_ROW_IS_REFERENCED_2'){
             res.status(409).json({
-                err: 'Cannot deleted this interval: it has linked goals'
+                error: 'Cannot deleted this interval: it has linked goals'
             })
         }else {
              res.status(500).json({
-            err: 'Error during the elimination of the selected interval'
+            error: 'Error during the elimination of the selected interval'
         })
         }
        

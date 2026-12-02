@@ -10,8 +10,8 @@ import checkId from '../utils/checkId.js';
     try{
         const [rows] = await pool.execute('SELECT * FROM users')
         res.json(rows);        
-    }catch(err){
-       next(err) ;
+    }catch(error){
+       next(error) ;
     }
     
 };
@@ -35,8 +35,8 @@ const getUserId = async  (req,res,next) =>{       // GET ID
         }
              res.json(rows[0]);    
         
-    }catch(err){
-       next(err)
+    }catch(error){
+       next(error)
     }
 };
 
@@ -61,8 +61,8 @@ const addNewUser = async (req, res, next) =>{               // POST
            email:email
         })
         }
-    }catch(err){
-       next(err)
+    }catch(error){
+       next(error)
     }
 };
 
@@ -85,8 +85,8 @@ const deleteUser = async (req, res,next) =>{               // DELETE
             })
         }
 
-    }catch(err){
-      next(err);
+    }catch(error){
+      next(error);
     }
 };
 
@@ -120,8 +120,8 @@ const userUpdate = async(req, res,next) =>{           // PUT
 
          }
 
-    }catch(err){
-       next(err);
+    }catch(error){
+       next(error);
     };
 };
 
@@ -159,7 +159,6 @@ const updateUserPatch = async (req, res, next) =>{            // PATCH
 
          //query
          const [result] = await pool.execute(`UPDATE users SET ${fields.join(',')} WHERE id =?`, values);
-         console.log(result);
 
          if(result.affectedRows === 0){
             res.status(404).json({
@@ -174,8 +173,8 @@ const updateUserPatch = async (req, res, next) =>{            // PATCH
 
          }
 
-    }catch(err){
-        next(err)
+    }catch(error){
+        next(error)
     }
 }
 

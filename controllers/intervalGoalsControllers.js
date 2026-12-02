@@ -23,8 +23,8 @@ const getIntervalGoal = async (req,res, next) =>{
          `, [intervalId]);
          res.status(200).json(rows);
 
-    }catch(err){
-       next(err)
+    }catch(error){
+       next(error)
     }
 };
 
@@ -36,14 +36,13 @@ const addGoalToInterval = async (req, res, next) =>{
         const intervallo_id = req.params.id;
         const  {goal_id }= req.body;
         const controlId = checkId(intervallo_id);
-        console.log(intervallo_id)
 
         if(controlId){
             return next(controlId)
         }
         if (!intervallo_id || !goal_id){
             res.status(400).json({
-                err: "Insert correct datas"
+                error: "Insert correct datas"
             })
         }else{
             const [newDatas] = await pool.execute(`
@@ -53,8 +52,8 @@ const addGoalToInterval = async (req, res, next) =>{
                 message: "Goal's data successfully added to interval's data"
             })
         }
-    }catch(err){
-        next(err)
+    }catch(error){
+        next(error)
     }
 };
 
@@ -79,7 +78,7 @@ const updateData = async (req, res, next) =>{                    //PATCH
         const validateStatus = ['active', 'finished', 'deleted', 'suspended'];
         if(!validateStatus.includes(status)){
            res.status(400).json({
-             err: 'Status not valid' 
+             error: 'Status not valid' 
            });
            return;
         }
@@ -88,7 +87,7 @@ const updateData = async (req, res, next) =>{                    //PATCH
 
         if(result.affectedRows === 0){
             res.status(404).json({
-                err: 'Data not found'
+                error: 'Data not found'
             })
         }else{
             res.status(200).json({
@@ -96,8 +95,8 @@ const updateData = async (req, res, next) =>{                    //PATCH
             })
         }
 
-    }catch(err){
-        next(err)
+    }catch(error){
+        next(error)
     }
 };
 
