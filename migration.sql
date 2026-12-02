@@ -29,7 +29,7 @@ CREATE TABLE intervalli (     -- intervals--
  data_inizio DATE NOT NULL,
  data_fine DATE NOT NULL,
  user_id INT NOT NULL,
- FOREIGN KEY (user_id) REFERENCES users(id) NOT NULL,      -- reference of  id's users table --
+ FOREIGN KEY (user_id) REFERENCES users(id) ,      -- reference of  id's users table --
  PRIMARY KEY (id)
 ) ;
 
