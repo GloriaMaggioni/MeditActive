@@ -5,7 +5,7 @@ import intervalsRouter from './routes/intervals.js';
 import intervalGoalsRouter from './routes/intervalGoals.js'
 import errorHandler from './middleware/errorHandler.js'
 
-var app = express();
+const app = express();
 
 app.use(express.json());
 

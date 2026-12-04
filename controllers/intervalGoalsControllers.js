@@ -29,17 +29,25 @@ const getIntervalGoal = async (req,res, next) =>{
 };
 
 
-// POST
+// POST ----> DA FARE I TESTS!!!
+
 
 const addGoalToInterval = async (req, res, next) =>{
     try{
         const intervallo_id = req.params.id;
         const  {goal_id }= req.body;
         const controlId = checkId(intervallo_id);
+        const controlGoalId = checkId(goal_id)
+        console.log(intervallo_id)
 
         if(controlId){
             return next(controlId)
-        }
+        };
+        if(controlGoalId){
+            return next(controlGoalId)
+        };
+
+
         if (!intervallo_id || !goal_id){
             res.status(400).json({
                 error: "Insert correct datas"
@@ -63,7 +71,8 @@ const addGoalToInterval = async (req, res, next) =>{
 const updateData = async (req, res, next) =>{                    //PATCH
     try{
       
-        const {intervallo_id, goal_id} = req.params;
+        const { goal_id} = req.params;
+        const intervallo_id = req.params.id;
         const controlIntervalloId = checkId(intervallo_id);
         const controlGoalId = checkId(goal_id)
         const {status} = req.body;

@@ -25,7 +25,7 @@ const checkDate = (data_inizio, data_fine) =>{
         const values= [];
 
              if(goal_id ){
-                conditions.push('tabellaPonte.goal_id =?');
+                conditions.push('intervalli.id IN (SELECT intervallo_id FROM tabellaPonte WHERE goal_id = ?)');
                 values.push(goal_id)
              }
              if(data_inizio){
