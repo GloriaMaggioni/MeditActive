@@ -38,7 +38,6 @@ const addNewDatas = async (req, res, next) =>{
         const  {goal_id }= req.body;
         const controlId = checkId(intervallo_id);
         const controlGoalId = checkId(goal_id)
-        console.log(intervallo_id)
 
         if(controlId){
             return next(controlId)

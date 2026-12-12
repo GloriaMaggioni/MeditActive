@@ -35,9 +35,9 @@ const errorHandler  = (err,req,res,next) =>{
 
         default :
         statusCode = 500;
-        error = 'Interval Server Error'
+        error = 'Internal Server Error'
         message = 'An unexpected problem has occurred';
-        console.log('Unexpected error:', error)
+        console.error('Internal Server Error:', err)
     };
 
     res.status(statusCode).json({

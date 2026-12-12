@@ -25,7 +25,6 @@ const getGoalsById = async (req, res, next) =>{          // GET ID
             return next(controlId);
         }
         const [rows] = await pool.execute('SELECT * FROM goals WHERE id = ?', [goalsId]);
-        console.log(rows)
 
         if(rows.length === 0){
             res.status(404).json({

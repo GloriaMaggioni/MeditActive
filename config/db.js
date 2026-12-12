@@ -8,7 +8,8 @@ const pool = createPool({
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
     database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD
+    password: process.env.DB_PASSWORD,
+    dateStrings: true
 
 }).promise()
 
