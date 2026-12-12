@@ -32,7 +32,7 @@ const getIntervalGoal = async (req,res, next) =>{
 // POST ----> DA FARE I TESTS!!!
 
 
-const addGoalToInterval = async (req, res, next) =>{
+const addNewDatas = async (req, res, next) =>{
     try{
         const intervallo_id = req.params.id;
         const  {goal_id }= req.body;
@@ -68,7 +68,7 @@ const addGoalToInterval = async (req, res, next) =>{
 
 
 // create with the purpose to change the status' value
-const updateData = async (req, res, next) =>{                    //PATCH
+const updateDatas = async (req, res, next) =>{                    //PATCH
     try{
       
         const { goal_id} = req.params;
@@ -111,7 +111,7 @@ const updateData = async (req, res, next) =>{                    //PATCH
 
 
 
-export default {getIntervalGoal, addGoalToInterval, updateData}
+export default {getIntervalGoal, addNewDatas, updateDatas}
 
 
 
